@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassConnect - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-mortarboard-fill me-2"></i>ClassConnect</a>
+            <div class="d-flex align-items-center text-white">
+                <span id="userDisplay" class="me-3 text-secondary fw-semibold">Loading...</span>
+                <button class="btn btn-sm btn-primary text-white fw-bold" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Tabs -->
+        <ul class="nav nav-pills mb-4 nav-fill bg-white p-2 rounded shadow-sm" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-chat-tab" data-bs-toggle="pill" data-bs-target="#pills-chat"
+                    type="button" role="tab">
+                    <i class="bi bi-chat-dots me-2"></i>Class Chat
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-notices-tab" data-bs-toggle="pill" data-bs-target="#pills-notices"
+                    type="button" role="tab">
+                    <i class="bi bi-megaphone me-2"></i>Notice Board
+                </button>
+            </li>
+        </ul>
+
+        <!-- Content -->
+        <div class="tab-content" id="pills-tabContent">
+
+            <!-- Chat Section -->
+            <div class="tab-pane fade show active" id="pills-chat" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+                        <div class="card shadow-sm">
+                            <div class="card-header border-0 bg-transparent py-3">
+                                <h5 class="mb-0 text-primary">Live Classroom Discussion</h5>
+                            </div>
+                            <div class="card-body bg-light">
+                                <div id="chatContainer" class="chat-container mb-3">
+                                    <!-- Messages will appear here -->
+                                    <div class="text-center text-muted mt-5">No messages yet. Start the conversation!
+                                    </div>
+                                </div>
+                                <form id="chatForm" class="d-flex gap-2">
+                                    <input type="text" class="form-control" id="messageInput"
+                                        placeholder="Type a message..." required>
+                                    <button type="submit" class="btn btn-primary"><i
+                                            class="bi bi-send-fill"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Notice Board Section -->
+            <div class="tab-pane fade" id="pills-notices" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="text-primary fw-bold">Notices</h4>
+                        </div>
+
+                        <!-- Inline Composer (Teacher Only) -->
+                        <div id="teacherNoticeComposer" class="card shadow-sm mb-4 border-primary d-none">
+                            <div class="card-body">
+                                <h6 class="card-title fw-bold text-primary mb-3"><i
+                                        class="bi bi-pencil-square me-2"></i>Post a New Notice</h6>
+                                <form id="inlineNoticeForm">
+                                    <div class="mb-2">
+                                        <input type="text" class="form-control fw-bold" id="noticeTitle"
+                                            placeholder="Subject / Title" required>
+                                    </div>
+                                    <div class="mb-2">
+                                        <textarea class="form-control" id="noticeContent" rows="3"
+                                            placeholder="Write your notice here..." required></textarea>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="input-group input-group-sm w-auto">
+                                            <label class="input-group-text bg-light"><i class="bi bi-paperclip"></i>
+                                                PDF</label>
+                                            <input type="file" class="form-control" id="noticeFile"
+                                                accept="application/pdf">
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-sm px-4"><i
+                                                class="bi bi-send-fill me-2"></i>Post</button>
+                                    </div>
+                                    <div class="form-text text-end mt-1" style="font-size: 0.7em;">Max file size: 0.5MB
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div id="noticesList">
+                            <!-- Notice Items -->
+                            <div class="notice-item shadow-sm">
+                                <h5 class="fw-bold">Welcome to ClassConnect!</h5>
+                                <p class="text-muted small mb-2">Posted on: 2025-12-16</p>
+                                <p>This is the start of our new digital classroom. Check here for important updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
+</body>
+
+</html>
